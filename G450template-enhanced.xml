@@ -414,711 +414,21 @@ Tested with Avaya G450 running firmware version 36.26.0.
                         </tag>
                     </tags>
                 </item>
-                <item>
-                    <uuid>e22f96a332ab4f989bc06db916d77365</uuid>
-                    <name>Hardware Fault: Cooling Fan #1</name>
-                    <type>DEPENDENT</type>
-                    <key>HwFaultFan1</key>
-                    <delay>0</delay>
-                    <history>30d</history>
-                    <trends>0</trends>
-                    <description>冷却ファン #1 の異常フラグが検出されました (HardwareFaultMask Cajun bit 0)。</description>
-                    <preprocessing>
-                        <step>
-                            <type>JAVASCRIPT</type>
-                            <parameters>
-                                <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 128) ? 1 : 0;</parameter>
-                            </parameters>
-                        </step>
-                    </preprocessing>
-                    <master_item>
-                        <key>HardwareFaultMask</key>
-                    </master_item>
-                    <tags>
-                        <tag>
-                            <tag>component</tag>
-                            <value>health</value>
-                        </tag>
-                    </tags>
-                    <triggers>
-                        <trigger>
-                            <uuid>61c61c37ed234a31acbf0344154fb9b2</uuid>
-                            <expression>last(/Avaya G450 by SNMP/HwFaultFan1)=1</expression>
-                            <name>Hardware Fault: Cooling Fan #1</name>
-                            <priority>HIGH</priority>
-                            <description>冷却ファン #1 の異常フラグが検出されました (HardwareFaultMask Cajun bit 0)。</description>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                            </tags>
-                        </trigger>
-                    </triggers>
-                </item>
-                <item>
-                    <uuid>4ea4f2be19464945a7a4a5e9398f1b0b</uuid>
-                    <name>Hardware Fault: Cooling Fan #2</name>
-                    <type>DEPENDENT</type>
-                    <key>HwFaultFan2</key>
-                    <delay>0</delay>
-                    <history>30d</history>
-                    <trends>0</trends>
-                    <description>冷却ファン #2 の異常フラグが検出されました (HardwareFaultMask Cajun bit 1)。</description>
-                    <preprocessing>
-                        <step>
-                            <type>JAVASCRIPT</type>
-                            <parameters>
-                                <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 64) ? 1 : 0;</parameter>
-                            </parameters>
-                        </step>
-                    </preprocessing>
-                    <master_item>
-                        <key>HardwareFaultMask</key>
-                    </master_item>
-                    <tags>
-                        <tag>
-                            <tag>component</tag>
-                            <value>health</value>
-                        </tag>
-                    </tags>
-                    <triggers>
-                        <trigger>
-                            <uuid>95c0d11a968a439294bc8ebd1042352f</uuid>
-                            <expression>last(/Avaya G450 by SNMP/HwFaultFan2)=1</expression>
-                            <name>Hardware Fault: Cooling Fan #2</name>
-                            <priority>HIGH</priority>
-                            <description>冷却ファン #2 の異常フラグが検出されました (HardwareFaultMask Cajun bit 1)。</description>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                            </tags>
-                        </trigger>
-                    </triggers>
-                </item>
-                <item>
-                    <uuid>dba5823838c34204a42dd38f6195a873</uuid>
-                    <name>Hardware Fault: Cooling Fan #3</name>
-                    <type>DEPENDENT</type>
-                    <key>HwFaultFan3</key>
-                    <delay>0</delay>
-                    <history>30d</history>
-                    <trends>0</trends>
-                    <description>冷却ファン #3 の異常フラグが検出されました (HardwareFaultMask Cajun bit 2)。</description>
-                    <preprocessing>
-                        <step>
-                            <type>JAVASCRIPT</type>
-                            <parameters>
-                                <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 32) ? 1 : 0;</parameter>
-                            </parameters>
-                        </step>
-                    </preprocessing>
-                    <master_item>
-                        <key>HardwareFaultMask</key>
-                    </master_item>
-                    <tags>
-                        <tag>
-                            <tag>component</tag>
-                            <value>health</value>
-                        </tag>
-                    </tags>
-                    <triggers>
-                        <trigger>
-                            <uuid>7f318feb3e1f4e2e8151ef0aed2bf2d3</uuid>
-                            <expression>last(/Avaya G450 by SNMP/HwFaultFan3)=1</expression>
-                            <name>Hardware Fault: Cooling Fan #3</name>
-                            <priority>HIGH</priority>
-                            <description>冷却ファン #3 の異常フラグが検出されました (HardwareFaultMask Cajun bit 2)。</description>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                            </tags>
-                        </trigger>
-                    </triggers>
-                </item>
-                <item>
-                    <uuid>349835889d64402b8dcc8966b6820acf</uuid>
-                    <name>Hardware Fault: Other Chassis Alarm</name>
-                    <type>DEPENDENT</type>
-                    <key>HwFaultOtherAlarm</key>
-                    <delay>0</delay>
-                    <history>30d</history>
-                    <trends>0</trends>
-                    <description>その他のシャーシハードウェアアラームフラグが検出されました (HardwareFaultMask Cajun bit 16)。</description>
-                    <preprocessing>
-                        <step>
-                            <type>JAVASCRIPT</type>
-                            <parameters>
-                                <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(4, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 128) ? 1 : 0;</parameter>
-                            </parameters>
-                        </step>
-                    </preprocessing>
-                    <master_item>
-                        <key>HardwareFaultMask</key>
-                    </master_item>
-                    <tags>
-                        <tag>
-                            <tag>component</tag>
-                            <value>health</value>
-                        </tag>
-                    </tags>
-                    <triggers>
-                        <trigger>
-                            <uuid>bc1987cb71654be3ac5cf52339161e25</uuid>
-                            <expression>last(/Avaya G450 by SNMP/HwFaultOtherAlarm)=1</expression>
-                            <name>Hardware Fault: Other Chassis Alarm</name>
-                            <priority>WARNING</priority>
-                            <description>その他のシャーシハードウェアアラームフラグが検出されました (HardwareFaultMask Cajun bit 16)。</description>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                            </tags>
-                        </trigger>
-                    </triggers>
-                </item>
-                <item>
-                    <uuid>369eac16753a4da39aa601529171ec98</uuid>
-                    <name>Hardware Fault: Power Supply Unit #1 (PSU1)</name>
-                    <type>DEPENDENT</type>
-                    <key>HwFaultPowerSupply1</key>
-                    <delay>0</delay>
-                    <history>30d</history>
-                    <trends>0</trends>
-                    <description>電源ユニット #1 (PSU1) の異常・断線を検知しました。冗長構成でない場合は即座にシステム停止します (HardwareFaultMask Cajun bit 8)。</description>
-                    <preprocessing>
-                        <step>
-                            <type>JAVASCRIPT</type>
-                            <parameters>
-                                <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(2, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 128) ? 1 : 0;</parameter>
-                            </parameters>
-                        </step>
-                    </preprocessing>
-                    <master_item>
-                        <key>HardwareFaultMask</key>
-                    </master_item>
-                    <tags>
-                        <tag>
-                            <tag>component</tag>
-                            <value>health</value>
-                        </tag>
-                    </tags>
-                    <triggers>
-                        <trigger>
-                            <uuid>3f96e0de78e24d8cb816594ba28daefb</uuid>
-                            <expression>last(/Avaya G450 by SNMP/HwFaultPowerSupply1)=1</expression>
-                            <name>Hardware Fault: Power Supply Unit #1 (PSU1)</name>
-                            <priority>DISASTER</priority>
-                            <description>電源ユニット #1 (PSU1) の異常・断線を検知しました。冗長構成でない場合は即座にシステム停止します (HardwareFaultMask Cajun bit 8)。</description>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                            </tags>
-                        </trigger>
-                    </triggers>
-                </item>
-                <item>
-                    <uuid>edb727b53371467dbc6037523f18c341</uuid>
-                    <name>Hardware Fault: Power Supply Unit #2 (PSU2)</name>
-                    <type>DEPENDENT</type>
-                    <key>HwFaultPowerSupply2</key>
-                    <delay>0</delay>
-                    <history>30d</history>
-                    <trends>0</trends>
-                    <description>電源ユニット #2 (PSU2) の異常・断線を検知しました。片系電源運転となっています (HardwareFaultMask Cajun bit 9)。</description>
-                    <preprocessing>
-                        <step>
-                            <type>JAVASCRIPT</type>
-                            <parameters>
-                                <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(2, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 64) ? 1 : 0;</parameter>
-                            </parameters>
-                        </step>
-                    </preprocessing>
-                    <master_item>
-                        <key>HardwareFaultMask</key>
-                    </master_item>
-                    <tags>
-                        <tag>
-                            <tag>component</tag>
-                            <value>health</value>
-                        </tag>
-                    </tags>
-                    <triggers>
-                        <trigger>
-                            <uuid>47087cb0d37841db8d171aff9dbb7e67</uuid>
-                            <expression>last(/Avaya G450 by SNMP/HwFaultPowerSupply2)=1</expression>
-                            <name>Hardware Fault: Power Supply Unit #2 (PSU2)</name>
-                            <priority>HIGH</priority>
-                            <description>電源ユニット #2 (PSU2) の異常・断線を検知しました。片系電源運転となっています (HardwareFaultMask Cajun bit 9)。</description>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                            </tags>
-                        </trigger>
-                    </triggers>
-                </item>
-                <item>
-                    <uuid>aff7f736106d4906bc160745add3298b</uuid>
-                    <name>Hardware Fault: Temperature Sensor #1</name>
-                    <type>DEPENDENT</type>
-                    <key>HwFaultTempSensor1</key>
-                    <delay>0</delay>
-                    <history>30d</history>
-                    <trends>0</trends>
-                    <description>筐体内温度センサー #1 の異常フラグが検出されました (HardwareFaultMask Cajun bit 4)。</description>
-                    <preprocessing>
-                        <step>
-                            <type>JAVASCRIPT</type>
-                            <parameters>
-                                <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 8) ? 1 : 0;</parameter>
-                            </parameters>
-                        </step>
-                    </preprocessing>
-                    <master_item>
-                        <key>HardwareFaultMask</key>
-                    </master_item>
-                    <tags>
-                        <tag>
-                            <tag>component</tag>
-                            <value>health</value>
-                        </tag>
-                    </tags>
-                    <triggers>
-                        <trigger>
-                            <uuid>c2550ee77336483b99ea565427737efb</uuid>
-                            <expression>last(/Avaya G450 by SNMP/HwFaultTempSensor1)=1</expression>
-                            <name>Hardware Fault: Temperature Sensor #1</name>
-                            <priority>HIGH</priority>
-                            <description>筐体内温度センサー #1 の異常フラグが検出されました (HardwareFaultMask Cajun bit 4)。</description>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                            </tags>
-                        </trigger>
-                    </triggers>
-                </item>
-                <item>
-                    <uuid>e64d95586b4b4601868704a66560f626</uuid>
-                    <name>Hardware Fault: Temperature Sensor #2</name>
-                    <type>DEPENDENT</type>
-                    <key>HwFaultTempSensor2</key>
-                    <delay>0</delay>
-                    <history>30d</history>
-                    <trends>0</trends>
-                    <description>筐体内温度センサー #2 の異常フラグが検出されました (HardwareFaultMask Cajun bit 5)。</description>
-                    <preprocessing>
-                        <step>
-                            <type>JAVASCRIPT</type>
-                            <parameters>
-                                <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 4) ? 1 : 0;</parameter>
-                            </parameters>
-                        </step>
-                    </preprocessing>
-                    <master_item>
-                        <key>HardwareFaultMask</key>
-                    </master_item>
-                    <tags>
-                        <tag>
-                            <tag>component</tag>
-                            <value>health</value>
-                        </tag>
-                    </tags>
-                    <triggers>
-                        <trigger>
-                            <uuid>04a083b725394e1ab2996b8c42328bf3</uuid>
-                            <expression>last(/Avaya G450 by SNMP/HwFaultTempSensor2)=1</expression>
-                            <name>Hardware Fault: Temperature Sensor #2</name>
-                            <priority>HIGH</priority>
-                            <description>筐体内温度センサー #2 の異常フラグが検出されました (HardwareFaultMask Cajun bit 5)。</description>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                            </tags>
-                        </trigger>
-                    </triggers>
-                </item>
-                <item>
-                    <uuid>59cbad3737b04a0e9d4cfe443343daaf</uuid>
-                    <name>Hardware Status: Multiple Gateway Alert LEDs ON</name>
-                    <type>DEPENDENT</type>
-                    <key>HwStatusAlertLedMultiple</key>
-                    <delay>0</delay>
-                    <history>30d</history>
-                    <trends>0</trends>
-                    <description>メディアゲートウェイのアラートLEDが2つ以上点灯しています (Cajun bit 1)。</description>
-                    <preprocessing>
-                        <step>
-                            <type>JAVASCRIPT</type>
-                            <parameters>
-                                <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 64) ? 1 : 0;</parameter>
-                            </parameters>
-                        </step>
-                    </preprocessing>
-                    <master_item>
-                        <key>HardwareStatusMask</key>
-                    </master_item>
-                    <tags>
-                        <tag>
-                            <tag>component</tag>
-                            <value>health</value>
-                        </tag>
-                    </tags>
-                    <triggers>
-                        <trigger>
-                            <uuid>85cafb285887487e96ff3a0eafcef02e</uuid>
-                            <expression>last(/Avaya G450 by SNMP/HwStatusAlertLedMultiple)=1</expression>
-                            <name>Hardware Status: Multiple Gateway Alert LEDs ON</name>
-                            <priority>HIGH</priority>
-                            <description>メディアゲートウェイのアラートLEDが2つ以上点灯しています (Cajun bit 1)。</description>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                            </tags>
-                        </trigger>
-                    </triggers>
-                </item>
-                <item>
-                    <uuid>898861587eba46dbb66eb1680c65e15b</uuid>
-                    <name>Hardware Status: Gateway Alert LED ON</name>
-                    <type>DEPENDENT</type>
-                    <key>HwStatusAlertLedSingle</key>
-                    <delay>0</delay>
-                    <history>30d</history>
-                    <trends>0</trends>
-                    <description>メディアゲートウェイのアラートLEDが点灯しています (Cajun bit 0)。</description>
-                    <preprocessing>
-                        <step>
-                            <type>JAVASCRIPT</type>
-                            <parameters>
-                                <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 128) ? 1 : 0;</parameter>
-                            </parameters>
-                        </step>
-                    </preprocessing>
-                    <master_item>
-                        <key>HardwareStatusMask</key>
-                    </master_item>
-                    <tags>
-                        <tag>
-                            <tag>component</tag>
-                            <value>health</value>
-                        </tag>
-                    </tags>
-                    <triggers>
-                        <trigger>
-                            <uuid>6a88f6e8608e4eea9162921b017260ea</uuid>
-                            <expression>last(/Avaya G450 by SNMP/HwStatusAlertLedSingle)=1</expression>
-                            <name>Hardware Status: Gateway Alert LED ON</name>
-                            <priority>WARNING</priority>
-                            <description>メディアゲートウェイのアラートLEDが点灯しています (Cajun bit 0)。</description>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                            </tags>
-                        </trigger>
-                    </triggers>
-                </item>
-                <item>
-                    <uuid>7c7c482844e749abbf52c982dfe1766f</uuid>
-                    <name>Hardware Status: Communication Controller Watchdog Alert</name>
-                    <type>DEPENDENT</type>
-                    <key>HwStatusCommControllerWatchdog</key>
-                    <delay>0</delay>
-                    <history>30d</history>
-                    <trends>0</trends>
-                    <description>コミュニケーションコントローラの死活監視アラートが発報しました (Cajun bit 4)。</description>
-                    <preprocessing>
-                        <step>
-                            <type>JAVASCRIPT</type>
-                            <parameters>
-                                <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 8) ? 1 : 0;</parameter>
-                            </parameters>
-                        </step>
-                    </preprocessing>
-                    <master_item>
-                        <key>HardwareStatusMask</key>
-                    </master_item>
-                    <tags>
-                        <tag>
-                            <tag>component</tag>
-                            <value>health</value>
-                        </tag>
-                    </tags>
-                    <triggers>
-                        <trigger>
-                            <uuid>70649d328654454489ff363b625c4762</uuid>
-                            <expression>last(/Avaya G450 by SNMP/HwStatusCommControllerWatchdog)=1</expression>
-                            <name>Hardware Status: Communication Controller Watchdog Alert</name>
-                            <priority>DISASTER</priority>
-                            <description>コミュニケーションコントローラの死活監視アラートが発報しました (Cajun bit 4)。</description>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                            </tags>
-                        </trigger>
-                    </triggers>
-                </item>
-                <item>
-                    <uuid>2dd791fcf64c4ea88cad1999371ed09a</uuid>
-                    <name>Hardware Status: Ethernet Controller Loopback Test Failed</name>
-                    <type>DEPENDENT</type>
-                    <key>HwStatusEthLoopbackFail</key>
-                    <delay>0</delay>
-                    <history>30d</history>
-                    <trends>0</trends>
-                    <description>イーサネットコントローラのローカルループバック試験に失敗しました (Cajun bit 9)。</description>
-                    <preprocessing>
-                        <step>
-                            <type>JAVASCRIPT</type>
-                            <parameters>
-                                <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(2, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 64) ? 1 : 0;</parameter>
-                            </parameters>
-                        </step>
-                    </preprocessing>
-                    <master_item>
-                        <key>HardwareStatusMask</key>
-                    </master_item>
-                    <tags>
-                        <tag>
-                            <tag>component</tag>
-                            <value>health</value>
-                        </tag>
-                    </tags>
-                    <triggers>
-                        <trigger>
-                            <uuid>92dd12a053d04a1fa8e8fdbd4154a38d</uuid>
-                            <expression>last(/Avaya G450 by SNMP/HwStatusEthLoopbackFail)=1</expression>
-                            <name>Hardware Status: Ethernet Controller Loopback Test Failed</name>
-                            <priority>HIGH</priority>
-                            <description>イーサネットコントローラのローカルループバック試験に失敗しました (Cajun bit 9)。</description>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                            </tags>
-                        </trigger>
-                    </triggers>
-                </item>
-                <item>
-                    <uuid>154798c5b9254834964c4a474b7cdf11</uuid>
-                    <name>Hardware Status: Ethernet PHY Loopback Test Failed</name>
-                    <type>DEPENDENT</type>
-                    <key>HwStatusEthPhyLoopbackFail</key>
-                    <delay>0</delay>
-                    <history>30d</history>
-                    <trends>0</trends>
-                    <description>イーサネットコントローラの物理ローカルループバック試験に失敗しました (Cajun bit 10)。</description>
-                    <preprocessing>
-                        <step>
-                            <type>JAVASCRIPT</type>
-                            <parameters>
-                                <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(2, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 32) ? 1 : 0;</parameter>
-                            </parameters>
-                        </step>
-                    </preprocessing>
-                    <master_item>
-                        <key>HardwareStatusMask</key>
-                    </master_item>
-                    <tags>
-                        <tag>
-                            <tag>component</tag>
-                            <value>health</value>
-                        </tag>
-                    </tags>
-                    <triggers>
-                        <trigger>
-                            <uuid>8afb006ab1e84c71a3771a01ac637de7</uuid>
-                            <expression>last(/Avaya G450 by SNMP/HwStatusEthPhyLoopbackFail)=1</expression>
-                            <name>Hardware Status: Ethernet PHY Loopback Test Failed</name>
-                            <priority>HIGH</priority>
-                            <description>イーサネットコントローラの物理ローカルループバック試験に失敗しました (Cajun bit 10)。</description>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                            </tags>
-                        </trigger>
-                    </triggers>
-                </item>
-                <item>
-                    <uuid>192676b9a0ca4bfdb6dff2c47547e0ea</uuid>
-                    <name>Hardware Status: HDLC Controller Loopback Test Failed</name>
-                    <type>DEPENDENT</type>
-                    <key>HwStatusHdlcLoopbackFail</key>
-                    <delay>0</delay>
-                    <history>30d</history>
-                    <trends>0</trends>
-                    <description>HDLCコントローラのローカルループバック試験に失敗しました (Cajun bit 8)。</description>
-                    <preprocessing>
-                        <step>
-                            <type>JAVASCRIPT</type>
-                            <parameters>
-                                <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(2, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 128) ? 1 : 0;</parameter>
-                            </parameters>
-                        </step>
-                    </preprocessing>
-                    <master_item>
-                        <key>HardwareStatusMask</key>
-                    </master_item>
-                    <tags>
-                        <tag>
-                            <tag>component</tag>
-                            <value>health</value>
-                        </tag>
-                    </tags>
-                    <triggers>
-                        <trigger>
-                            <uuid>ee31b90be0114b46a6badb7d30a2ef06</uuid>
-                            <expression>last(/Avaya G450 by SNMP/HwStatusHdlcLoopbackFail)=1</expression>
-                            <name>Hardware Status: HDLC Controller Loopback Test Failed</name>
-                            <priority>HIGH</priority>
-                            <description>HDLCコントローラのローカルループバック試験に失敗しました (Cajun bit 8)。</description>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                            </tags>
-                        </trigger>
-                    </triggers>
-                </item>
-                <item>
-                    <uuid>716f1b32a3d24c94bc99700e1c6c4544</uuid>
-                    <name>Hardware Status: I/O Port Read/Write Test Failed</name>
-                    <type>DEPENDENT</type>
-                    <key>HwStatusIoPortTestFail</key>
-                    <delay>0</delay>
-                    <history>30d</history>
-                    <trends>0</trends>
-                    <description>I/Oポートの読み書き試験に失敗しました (Cajun bit 11)。</description>
-                    <preprocessing>
-                        <step>
-                            <type>JAVASCRIPT</type>
-                            <parameters>
-                                <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(2, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 16) ? 1 : 0;</parameter>
-                            </parameters>
-                        </step>
-                    </preprocessing>
-                    <master_item>
-                        <key>HardwareStatusMask</key>
-                    </master_item>
-                    <tags>
-                        <tag>
-                            <tag>component</tag>
-                            <value>health</value>
-                        </tag>
-                    </tags>
-                    <triggers>
-                        <trigger>
-                            <uuid>f174c12f9563488988c0b8f77bd713f5</uuid>
-                            <expression>last(/Avaya G450 by SNMP/HwStatusIoPortTestFail)=1</expression>
-                            <name>Hardware Status: I/O Port Read/Write Test Failed</name>
-                            <priority>HIGH</priority>
-                            <description>I/Oポートの読み書き試験に失敗しました (Cajun bit 11)。</description>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                            </tags>
-                        </trigger>
-                    </triggers>
-                </item>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
                 <item>
                     <uuid>716a04997ec34353bff85767d578a3e3</uuid>
                     <name>ISDN Active Clock Source</name>
@@ -2165,7 +1475,603 @@ return (octetValue &amp; 16) ? 1 : 0;</parameter>
                         </trigger>
                     </triggers>
                 </item>
-            </items>
+            <item>
+<uuid>f1000000000000000000000000000001</uuid><name>Hardware Fault: Multiple Cooling Fan Speed Warning</name><type>DEPENDENT</type><key>HwFaultBit0</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Multiple fans are operating below nominal speed; early overheating warning (Cajun bit 0)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(0 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 0: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (0 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000002</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit0)=1</expression><name>Hardware Fault: Multiple Cooling Fan Speed Warning</name><priority>WARNING</priority><description>Multiple fans are operating below nominal speed; early overheating warning (Cajun bit 0)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000003</uuid><name>Hardware Fault: Power Supply Fan Brief Failure</name><type>DEPENDENT</type><key>HwFaultBit1</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Power supply fan speed has been below 90% for 10–15 minutes (Cajun bit 1)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(1 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 1: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (1 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000004</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit1)=1</expression><name>Hardware Fault: Power Supply Fan Brief Failure</name><priority>WARNING</priority><description>Power supply fan speed has been below 90% for 10–15 minutes (Cajun bit 1)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000005</uuid><name>Hardware Fault: Power Supply Fan Prolonged Failure</name><type>DEPENDENT</type><key>HwFaultBit2</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Power supply fan speed has been below 90% for at least 15 minutes (Cajun bit 2)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(2 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 2: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (2 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000006</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit2)=1</expression><name>Hardware Fault: Power Supply Fan Prolonged Failure</name><priority>HIGH</priority><description>Power supply fan speed has been below 90% for at least 15 minutes (Cajun bit 2)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000007</uuid><name>Hardware Fault: CPU Temperature Warning</name><type>DEPENDENT</type><key>HwFaultBit4</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>CPU temperature exceeded its warning threshold (Cajun bit 4)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(4 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 4: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (4 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000008</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit4)=1</expression><name>Hardware Fault: CPU Temperature Warning</name><priority>HIGH</priority><description>CPU temperature exceeded its warning threshold (Cajun bit 4)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000009</uuid><name>Hardware Fault: DSP Temperature Warning</name><type>DEPENDENT</type><key>HwFaultBit5</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>DSP temperature exceeded its warning threshold (Cajun bit 5)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(5 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 5: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (5 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000010</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit5)=1</expression><name>Hardware Fault: DSP Temperature Warning</name><priority>HIGH</priority><description>DSP temperature exceeded its warning threshold (Cajun bit 5)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000011</uuid><name>Hardware Fault: Power-On Self-Test Failure</name><type>DEPENDENT</type><key>HwFaultBit7</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>NCE or QUICC power-on self-test failed (Cajun bit 7)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(7 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 7: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (7 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000012</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit7)=1</expression><name>Hardware Fault: Power-On Self-Test Failure</name><priority>DISASTER</priority><description>NCE or QUICC power-on self-test failed (Cajun bit 7)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000013</uuid><name>Hardware Fault: MG Processor +5.1V Supply Out of Range</name><type>DEPENDENT</type><key>HwFaultBit8</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>MG processor +5.1V supply is out of range (Cajun bit 8)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(8 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 8: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (8 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000014</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit8)=1</expression><name>Hardware Fault: MG Processor +5.1V Supply Out of Range</name><priority>DISASTER</priority><description>MG processor +5.1V supply is out of range (Cajun bit 8)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000015</uuid><name>Hardware Fault: Media Module -48V Supply Out of Range</name><type>DEPENDENT</type><key>HwFaultBit9</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Media module -48V supply is out of range (Cajun bit 9)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(9 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 9: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (9 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000016</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit9)=1</expression><name>Hardware Fault: Media Module -48V Supply Out of Range</name><priority>DISASTER</priority><description>Media module -48V supply is out of range (Cajun bit 9)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000017</uuid><name>Hardware Fault: VoIP Complex +3.3V Supply Out of Range</name><type>DEPENDENT</type><key>HwFaultBit10</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>VoIP complex +3.3V supply is out of range (Cajun bit 10)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(10 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 10: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (10 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000018</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit10)=1</expression><name>Hardware Fault: VoIP Complex +3.3V Supply Out of Range</name><priority>DISASTER</priority><description>VoIP complex +3.3V supply is out of range (Cajun bit 10)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000019</uuid><name>Hardware Fault: DSP +1.58V Supply Out of Range</name><type>DEPENDENT</type><key>HwFaultBit11</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>DSP +1.58V supply is out of range (Cajun bit 11)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(11 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 11: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (11 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000020</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit11)=1</expression><name>Hardware Fault: DSP +1.58V Supply Out of Range</name><priority>DISASTER</priority><description>DSP +1.58V supply is out of range (Cajun bit 11)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000021</uuid><name>Hardware Fault: 8260 Processor +2.5V Supply Out of Range</name><type>DEPENDENT</type><key>HwFaultBit12</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>8260 processor +2.5V supply is out of range (Cajun bit 12)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(12 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 12: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (12 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000022</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit12)=1</expression><name>Hardware Fault: 8260 Processor +2.5V Supply Out of Range</name><priority>DISASTER</priority><description>8260 processor +2.5V supply is out of range (Cajun bit 12)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000023</uuid><name>Hardware Fault: Endpoint Auxiliary -48V Supply Out of Range</name><type>DEPENDENT</type><key>HwFaultBit13</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Endpoint auxiliary -48V supply is out of range (Cajun bit 13)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(13 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 13: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (13 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000024</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit13)=1</expression><name>Hardware Fault: Endpoint Auxiliary -48V Supply Out of Range</name><priority>DISASTER</priority><description>Endpoint auxiliary -48V supply is out of range (Cajun bit 13)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000025</uuid><name>Hardware Fault: Fan +12V Supply Out of Range</name><type>DEPENDENT</type><key>HwFaultBit14</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Fan +12V supply is out of range (Cajun bit 14)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(14 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 14: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (14 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000026</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit14)=1</expression><name>Hardware Fault: Fan +12V Supply Out of Range</name><priority>DISASTER</priority><description>Fan +12V supply is out of range (Cajun bit 14)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000027</uuid><name>Hardware Fault: Clock Synchronization Signal Lost</name><type>DEPENDENT</type><key>HwFaultBit16</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Clock synchronization signal has been lost (Cajun bit 16)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(16 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 16: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (16 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000028</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit16)=1</expression><name>Hardware Fault: Clock Synchronization Signal Lost</name><priority>DISASTER</priority><description>Clock synchronization signal has been lost (Cajun bit 16)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000029</uuid><name>Hardware Fault: Clock Synchronization Signal Warning</name><type>DEPENDENT</type><key>HwFaultBit17</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Only one clock synchronization source remains (Cajun bit 17)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(17 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 17: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (17 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000030</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit17)=1</expression><name>Hardware Fault: Clock Synchronization Signal Warning</name><priority>HIGH</priority><description>Only one clock synchronization source remains (Cajun bit 17)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000031</uuid><name>Hardware Fault: Clock Source Excessive Switching</name><type>DEPENDENT</type><key>HwFaultBit18</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Clock source is switching excessively due to synchronization failures (Cajun bit 18)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(18 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 18: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (18 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000032</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit18)=1</expression><name>Hardware Fault: Clock Source Excessive Switching</name><priority>HIGH</priority><description>Clock source is switching excessively due to synchronization failures (Cajun bit 18)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000033</uuid><name>Hardware Fault: TDM Test Expansion Box 1 Failure</name><type>DEPENDENT</type><key>HwFaultBit19</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>TDM Test Expansion Box 1 has failed (Cajun bit 19)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(19 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 19: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (19 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000034</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit19)=1</expression><name>Hardware Fault: TDM Test Expansion Box 1 Failure</name><priority>HIGH</priority><description>TDM Test Expansion Box 1 has failed (Cajun bit 19)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000035</uuid><name>Hardware Fault: TDM Test Expansion Box 2 Failure</name><type>DEPENDENT</type><key>HwFaultBit20</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>TDM Test Expansion Box 2 has failed (Cajun bit 20)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(20 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 20: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (20 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000036</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit20)=1</expression><name>Hardware Fault: TDM Test Expansion Box 2 Failure</name><priority>HIGH</priority><description>TDM Test Expansion Box 2 has failed (Cajun bit 20)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000037</uuid><name>Hardware Fault: PoE Power Supply Base Box Failure</name><type>DEPENDENT</type><key>HwFaultBit21</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>PoE power supply base box has failed (Cajun bit 21)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(21 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 21: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (21 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000038</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit21)=1</expression><name>Hardware Fault: PoE Power Supply Base Box Failure</name><priority>HIGH</priority><description>PoE power supply base box has failed (Cajun bit 21)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000039</uuid><name>Hardware Fault: PoE Power Supply Expansion Box 1 Failure</name><type>DEPENDENT</type><key>HwFaultBit22</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>PoE power supply expansion box 1 has failed (Cajun bit 22)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(22 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 22: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (22 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000040</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit22)=1</expression><name>Hardware Fault: PoE Power Supply Expansion Box 1 Failure</name><priority>HIGH</priority><description>PoE power supply expansion box 1 has failed (Cajun bit 22)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000041</uuid><name>Hardware Fault: PoE Power Supply Expansion Box 2 Failure</name><type>DEPENDENT</type><key>HwFaultBit23</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>PoE power supply expansion box 2 has failed (Cajun bit 23)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(23 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 23: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (23 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareFaultMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000042</uuid><expression>last(/Avaya G450 by SNMP/HwFaultBit23)=1</expression><name>Hardware Fault: PoE Power Supply Expansion Box 2 Failure</name><priority>HIGH</priority><description>PoE power supply expansion box 2 has failed (Cajun bit 23)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000043</uuid><name>Hardware Status: Media Gateway Red LED</name><type>DEPENDENT</type><key>HwStatusBit0</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Media gateway red LED is on (Cajun bit 0)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(0 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 0: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (0 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000044</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit0)=1</expression><name>Hardware Status: Media Gateway Red LED</name><priority>HIGH</priority><description>Media gateway red LED is on (Cajun bit 0)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000045</uuid><name>Hardware Status: Media Module Red LED</name><type>DEPENDENT</type><key>HwStatusBit1</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Red LED is on in one or more media modules (Cajun bit 1)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(1 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 1: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (1 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000046</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit1)=1</expression><name>Hardware Status: Media Module Red LED</name><priority>HIGH</priority><description>Red LED is on in one or more media modules (Cajun bit 1)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000047</uuid><name>Hardware Status: ICC Hardware Watchdog Alert</name><type>DEPENDENT</type><key>HwStatusBit4</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Integrated Communications Controller hardware watchdog alert is on (Cajun bit 4)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(4 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 4: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (4 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000048</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit4)=1</expression><name>Hardware Status: ICC Hardware Watchdog Alert</name><priority>HIGH</priority><description>Integrated Communications Controller hardware watchdog alert is on (Cajun bit 4)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000049</uuid><name>Hardware Status: POST HDLC Local Loopback Failure</name><type>DEPENDENT</type><key>HwStatusBit8</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST HDLC local loopback test failed (Cajun bit 8)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(8 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 8: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (8 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000050</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit8)=1</expression><name>Hardware Status: POST HDLC Local Loopback Failure</name><priority>DISASTER</priority><description>POST HDLC local loopback test failed (Cajun bit 8)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000051</uuid><name>Hardware Status: POST Ethernet Local Loopback Failure</name><type>DEPENDENT</type><key>HwStatusBit9</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST Ethernet local loopback test failed (Cajun bit 9)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(9 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 9: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (9 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000052</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit9)=1</expression><name>Hardware Status: POST Ethernet Local Loopback Failure</name><priority>DISASTER</priority><description>POST Ethernet local loopback test failed (Cajun bit 9)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000053</uuid><name>Hardware Status: POST Ethernet PHY Local Loopback Failure</name><type>DEPENDENT</type><key>HwStatusBit10</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST Ethernet physical local loopback test failed (Cajun bit 10)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(10 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 10: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (10 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000054</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit10)=1</expression><name>Hardware Status: POST Ethernet PHY Local Loopback Failure</name><priority>DISASTER</priority><description>POST Ethernet physical local loopback test failed (Cajun bit 10)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000055</uuid><name>Hardware Status: POST Port I/O Read/Write Test Failure</name><type>DEPENDENT</type><key>HwStatusBit11</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST port I/O read-write test failed (Cajun bit 11)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(11 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 11: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (11 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000056</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit11)=1</expression><name>Hardware Status: POST Port I/O Read/Write Test Failure</name><priority>DISASTER</priority><description>POST port I/O read-write test failed (Cajun bit 11)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000057</uuid><name>Hardware Status: POST NCE0 Reset Failure</name><type>DEPENDENT</type><key>HwStatusBit16</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST NCE0 reset test failed (Cajun bit 16)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(16 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 16: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (16 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000058</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit16)=1</expression><name>Hardware Status: POST NCE0 Reset Failure</name><priority>DISASTER</priority><description>POST NCE0 reset test failed (Cajun bit 16)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000059</uuid><name>Hardware Status: POST NCE0 Internal RAM Test Failure</name><type>DEPENDENT</type><key>HwStatusBit17</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST NCE0 internal RAM test failed (Cajun bit 17)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(17 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 17: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (17 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000060</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit17)=1</expression><name>Hardware Status: POST NCE0 Internal RAM Test Failure</name><priority>DISASTER</priority><description>POST NCE0 internal RAM test failed (Cajun bit 17)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000061</uuid><name>Hardware Status: POST NCE0 FIFO Loop-Around Failure</name><type>DEPENDENT</type><key>HwStatusBit18</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST NCE0 FIFO loop-around test failed (Cajun bit 18)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(18 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 18: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (18 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000062</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit18)=1</expression><name>Hardware Status: POST NCE0 FIFO Loop-Around Failure</name><priority>DISASTER</priority><description>POST NCE0 FIFO loop-around test failed (Cajun bit 18)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000063</uuid><name>Hardware Status: POST NCE0 Internal Channel Loopback Failure</name><type>DEPENDENT</type><key>HwStatusBit19</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST NCE0 internal channel loopback failed (Cajun bit 19)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(19 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 19: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (19 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000064</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit19)=1</expression><name>Hardware Status: POST NCE0 Internal Channel Loopback Failure</name><priority>DISASTER</priority><description>POST NCE0 internal channel loopback failed (Cajun bit 19)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000065</uuid><name>Hardware Status: POST NCE0 Internal TDM Loopback Failure</name><type>DEPENDENT</type><key>HwStatusBit20</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST NCE0 internal TDM loopback failed (Cajun bit 20)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(20 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 20: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (20 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000066</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit20)=1</expression><name>Hardware Status: POST NCE0 Internal TDM Loopback Failure</name><priority>DISASTER</priority><description>POST NCE0 internal TDM loopback failed (Cajun bit 20)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000067</uuid><name>Hardware Status: POST NCE0 External Channel Loopback Failure</name><type>DEPENDENT</type><key>HwStatusBit21</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST NCE0 external channel loopback failed (Cajun bit 21)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(21 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 21: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (21 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000068</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit21)=1</expression><name>Hardware Status: POST NCE0 External Channel Loopback Failure</name><priority>DISASTER</priority><description>POST NCE0 external channel loopback failed (Cajun bit 21)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000069</uuid><name>Hardware Status: POST NCE1 Reset Failure</name><type>DEPENDENT</type><key>HwStatusBit24</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST NCE1 reset test failed (Cajun bit 24)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(24 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 24: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (24 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000070</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit24)=1</expression><name>Hardware Status: POST NCE1 Reset Failure</name><priority>DISASTER</priority><description>POST NCE1 reset test failed (Cajun bit 24)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000071</uuid><name>Hardware Status: POST NCE1 Internal RAM Test Failure</name><type>DEPENDENT</type><key>HwStatusBit25</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST NCE1 internal RAM test failed (Cajun bit 25)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(25 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 25: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (25 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000072</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit25)=1</expression><name>Hardware Status: POST NCE1 Internal RAM Test Failure</name><priority>DISASTER</priority><description>POST NCE1 internal RAM test failed (Cajun bit 25)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000073</uuid><name>Hardware Status: POST NCE1 FIFO Loop-Around Failure</name><type>DEPENDENT</type><key>HwStatusBit26</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST NCE1 FIFO loop-around test failed (Cajun bit 26)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(26 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 26: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (26 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000074</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit26)=1</expression><name>Hardware Status: POST NCE1 FIFO Loop-Around Failure</name><priority>DISASTER</priority><description>POST NCE1 FIFO loop-around test failed (Cajun bit 26)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000075</uuid><name>Hardware Status: POST NCE1 Internal Channel Loopback Failure</name><type>DEPENDENT</type><key>HwStatusBit27</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST NCE1 internal channel loopback failed (Cajun bit 27)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(27 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 27: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (27 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000076</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit27)=1</expression><name>Hardware Status: POST NCE1 Internal Channel Loopback Failure</name><priority>DISASTER</priority><description>POST NCE1 internal channel loopback failed (Cajun bit 27)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000077</uuid><name>Hardware Status: POST NCE1 Internal TDM Loopback Failure</name><type>DEPENDENT</type><key>HwStatusBit28</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST NCE1 internal TDM loopback failed (Cajun bit 28)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(28 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 28: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (28 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000078</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit28)=1</expression><name>Hardware Status: POST NCE1 Internal TDM Loopback Failure</name><priority>DISASTER</priority><description>POST NCE1 internal TDM loopback failed (Cajun bit 28)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000079</uuid><name>Hardware Status: POST NCE1 External Channel Loopback Failure</name><type>DEPENDENT</type><key>HwStatusBit29</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST NCE1 external channel loopback failed (Cajun bit 29)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(29 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 29: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (29 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000080</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit29)=1</expression><name>Hardware Status: POST NCE1 External Channel Loopback Failure</name><priority>DISASTER</priority><description>POST NCE1 external channel loopback failed (Cajun bit 29)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000081</uuid><name>Hardware Status: POST DSP Reset Failure</name><type>DEPENDENT</type><key>HwStatusBit32</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST DSP reset test failed (Cajun bit 32)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(32 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 32: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (32 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000082</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit32)=1</expression><name>Hardware Status: POST DSP Reset Failure</name><priority>DISASTER</priority><description>POST DSP reset test failed (Cajun bit 32)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000083</uuid><name>Hardware Status: POST SPI Internal Loopback Failure</name><type>DEPENDENT</type><key>HwStatusBit33</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST SPI internal loopback test failed (Cajun bit 33)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(33 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 33: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (33 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000084</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit33)=1</expression><name>Hardware Status: POST SPI Internal Loopback Failure</name><priority>DISASTER</priority><description>POST SPI internal loopback test failed (Cajun bit 33)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000085</uuid><name>Hardware Status: POST Spitfire FIFO Test Failure</name><type>DEPENDENT</type><key>HwStatusBit34</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST Spitfire FIFO test failed (Cajun bit 34)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(34 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 34: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (34 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000086</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit34)=1</expression><name>Hardware Status: POST Spitfire FIFO Test Failure</name><priority>DISASTER</priority><description>POST Spitfire FIFO test failed (Cajun bit 34)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000087</uuid><name>Hardware Status: POST ADC Test Failure</name><type>DEPENDENT</type><key>HwStatusBit35</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST ADC test failed (Cajun bit 35)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(35 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 35: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (35 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000088</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit35)=1</expression><name>Hardware Status: POST ADC Test Failure</name><priority>DISASTER</priority><description>POST ADC test failed (Cajun bit 35)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item>
+<uuid>f1000000000000000000000000000089</uuid><name>Hardware Status: POST CPLD Access Test Failure</name><type>DEPENDENT</type><key>HwStatusBit36</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>POST CPLD access test failed (Cajun bit 36)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(36 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 36: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (36 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>HardwareStatusMask</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags>
+<triggers><trigger><uuid>f1000000000000000000000000000090</uuid><expression>last(/Avaya G450 by SNMP/HwStatusBit36)=1</expression><name>Hardware Status: POST CPLD Access Test Failure</name><priority>DISASTER</priority><description>POST CPLD access test failed (Cajun bit 36)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>health</value></tag></tags></trigger></triggers>
+</item>
+<item><uuid>f1000000000000000000000000000141</uuid><name>CPU Temperature</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.1.10.1.0</snmp_oid><key>CmgCpuTemp</key><delay>3m</delay><history>30d</history><trends>365d</trends><value_type>FLOAT</value_type><units>°C</units><description>Internal CPU temperature</description><tags><tag><tag>component</tag><value>temperature</value></tag><tag><tag>component</tag><value>health</value></tag></tags></item>
+<item><uuid>f1000000000000000000000000000142</uuid><name>CPU Temperature Warning Threshold</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.1.10.2.0</snmp_oid><key>CmgCpuTempWarningThresh</key><delay>3m</delay><history>30d</history><trends>365d</trends><value_type>FLOAT</value_type><units>°C</units><description>CPU temperature warning threshold</description><tags><tag><tag>component</tag><value>temperature</value></tag><tag><tag>component</tag><value>health</value></tag></tags></item>
+<item><uuid>f1000000000000000000000000000143</uuid><name>CPU Temperature Shutdown Threshold</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.1.10.3.0</snmp_oid><key>CmgCpuTempShutdownThresh</key><delay>3m</delay><history>30d</history><trends>365d</trends><value_type>FLOAT</value_type><units>°C</units><description>CPU temperature shutdown threshold</description><tags><tag><tag>component</tag><value>temperature</value></tag><tag><tag>component</tag><value>health</value></tag></tags></item>
+<item><uuid>f1000000000000000000000000000144</uuid><name>DSP Temperature</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.1.10.4.0</snmp_oid><key>CmgDspTemp</key><delay>3m</delay><history>30d</history><trends>365d</trends><value_type>FLOAT</value_type><units>°C</units><description>Internal DSP temperature</description><tags><tag><tag>component</tag><value>temperature</value></tag><tag><tag>component</tag><value>health</value></tag></tags></item>
+<item><uuid>f1000000000000000000000000000145</uuid><name>DSP Temperature Warning Threshold</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.1.10.5.0</snmp_oid><key>CmgDspTempWarningThresh</key><delay>3m</delay><history>30d</history><trends>365d</trends><value_type>FLOAT</value_type><units>°C</units><description>DSP temperature warning threshold</description><tags><tag><tag>component</tag><value>temperature</value></tag><tag><tag>component</tag><value>health</value></tag></tags></item>
+<item><uuid>f1000000000000000000000000000146</uuid><name>DSP Temperature Shutdown Threshold</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.1.10.6.0</snmp_oid><key>CmgDspTempShutdownThresh</key><delay>3m</delay><history>30d</history><trends>365d</trends><value_type>FLOAT</value_type><units>°C</units><description>DSP temperature shutdown threshold</description><tags><tag><tag>component</tag><value>temperature</value></tag><tag><tag>component</tag><value>health</value></tag></tags></item>
+<item><uuid>f1000000000000000000000000000147</uuid><name>MG Processor Supply Voltage</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.1.10.7.0</snmp_oid><key>CmgPowerMgProcessor</key><delay>3m</delay><history>30d</history><trends>365d</trends><value_type>FLOAT</value_type><units>mV</units><description>MG processor supply voltage; nominal +5100 mV</description><tags><tag><tag>component</tag><value>power</value></tag><tag><tag>component</tag><value>health</value></tag></tags></item>
+<item><uuid>f1000000000000000000000000000148</uuid><name>Media Module Supply Voltage</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.1.10.8.0</snmp_oid><key>CmgPowerMediaModules</key><delay>3m</delay><history>30d</history><trends>365d</trends><value_type>FLOAT</value_type><units>mV</units><description>Media module supply voltage; nominal -48000 mV</description><tags><tag><tag>component</tag><value>power</value></tag><tag><tag>component</tag><value>health</value></tag></tags></item>
+<item><uuid>f1000000000000000000000000000149</uuid><name>VoIP Complex Supply Voltage</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.1.10.9.0</snmp_oid><key>CmgPowerVoipComplex</key><delay>3m</delay><history>30d</history><trends>365d</trends><value_type>FLOAT</value_type><units>mV</units><description>VoIP complex supply voltage; nominal +3400 mV</description><tags><tag><tag>component</tag><value>power</value></tag><tag><tag>component</tag><value>health</value></tag></tags></item>
+<item><uuid>f1000000000000000000000000000150</uuid><name>DSP Supply Voltage</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.1.10.10.0</snmp_oid><key>CmgPowerDsp</key><delay>3m</delay><history>30d</history><trends>365d</trends><value_type>FLOAT</value_type><units>mV</units><description>DSP supply voltage; nominal +1580 mV</description><tags><tag><tag>component</tag><value>power</value></tag><tag><tag>component</tag><value>health</value></tag></tags></item>
+<item><uuid>f1000000000000000000000000000151</uuid><name>8260 Processor Supply Voltage</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.1.10.11.0</snmp_oid><key>CmgPower8260</key><delay>3m</delay><history>30d</history><trends>365d</trends><value_type>FLOAT</value_type><units>mV</units><description>8260 processor supply voltage; nominal +2500 mV</description><tags><tag><tag>component</tag><value>power</value></tag><tag><tag>component</tag><value>health</value></tag></tags></item>
+</items>
             <discovery_rules>
                 <discovery_rule>
                     <uuid>54ef209f76db4a49b135b2f882d7c42f</uuid>
@@ -2176,7 +2082,7 @@ return (octetValue &amp; 16) ? 1 : 0;</parameter>
                     <delay>6h</delay>
                     <lifetime>3d</lifetime>
                     <description>G450メインボード上の全DSPスロット(101～104)のDSPコアを自動検出します。</description>
-                    <item_prototypes>
+                    <item_prototypes><item_prototype><uuid>f1000000000000000000000000000153</uuid><name>DSP Core Channel Utilization [{#SNMPINDEX}]</name><type>CALCULATED</type><key>DSPCoreChannelUtilization.[{#SNMPINDEX}]</key><delay>3m</delay><history>30d</history><trends>365d</trends><units>%</units><params>100*last(//DSPCoreChannelsInUse.[{#SNMPINDEX}])/last(//DSPCoreTotalChannels.[{#SNMPINDEX}])</params><description>DSP core channel utilization percentage calculated from channels in use and total channels</description><tags><tag><tag>component</tag><value>DSP</value></tag></tags><trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000154</uuid><expression>min(/Avaya G450 by SNMP/DSPCoreChannelUtilization.[{#SNMPINDEX}],5m)&gt;=90</expression><name>DSP Core [{#SNMPINDEX}] channel utilization is critical (≥90%)</name><priority>HIGH</priority><description>DSP core channel utilization has remained at or above 90% for five minutes.</description><tags><tag><tag>component</tag><value>DSP</value></tag></tags></trigger_prototype></trigger_prototypes></item_prototype><item_prototype><uuid>f1000000000000000000000000000152</uuid><name>DSP Core ID [{#SNMPINDEX}]</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.4.6.1.1.{#SNMPINDEX}</snmp_oid><key>DSPCoreID.[{#SNMPINDEX}]</key><delay>30m</delay><history>30d</history><trends>0</trends><description>DSP core identifier within the VoIP engine</description><tags><tag><tag>component</tag><value>DSP</value></tag></tags></item_prototype>
                         <item_prototype>
                             <uuid>f4e83e483f21401b926c73a19b66c196</uuid>
                             <name>DSP Core Admin State [{#SNMPINDEX}]</name>
@@ -2623,227 +2529,144 @@ return (octetValue &amp; 16) ? 1 : 0;</parameter>
                     <key>ModuleSlot.discovery</key>
                     <delay>6h</delay>
                     <lifetime>1d</lifetime>
-                    <item_prototypes>
-                        <item_prototype>
-                            <uuid>d4183a4b725b42a68d4b1be7cfb5e562</uuid>
-                            <name>Module V{#SLOT}: Internal Communication Failure</name>
-                            <type>DEPENDENT</type>
-                            <key>ModuleFaultCommError[{#SNMPINDEX}]</key>
-                            <delay>0</delay>
-                            <history>30d</history>
-                            <trends>0</trends>
-                            <description>メディアモジュール V{#SLOT} とメインボード間の内部通信異常が発生しました (Cajun bit 1)。</description>
-                            <preprocessing>
-                                <step>
-                                    <type>JAVASCRIPT</type>
-                                    <parameters>
-                                        <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 64) ? 1 : 0;</parameter>
-                                    </parameters>
-                                </step>
-                            </preprocessing>
-                            <master_item>
-                                <key>ModuleFaultMask[{#SNMPINDEX}]</key>
-                            </master_item>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>Module</value>
-                                </tag>
-                            </tags>
-                            <trigger_prototypes>
-                                <trigger_prototype>
-                                    <uuid>45a4989787864021a71e578c6142621b</uuid>
-                                    <expression>last(/Avaya G450 by SNMP/ModuleFaultCommError[{#SNMPINDEX}])=1</expression>
-                                    <name>Module V{#SLOT}: Internal Communication Failure</name>
-                                    <priority>HIGH</priority>
-                                    <description>メディアモジュール V{#SLOT} とメインボード間の内部通信異常が発生しました (Cajun bit 1)。</description>
-                                    <tags>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>health</value>
-                                        </tag>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>Module</value>
-                                        </tag>
-                                    </tags>
-                                </trigger_prototype>
-                            </trigger_prototypes>
-                        </item_prototype>
-                        <item_prototype>
-                            <uuid>801e2126a94b46b0b0418b46016e6e91</uuid>
-                            <name>Module V{#SLOT}: Configuration Failure</name>
-                            <type>DEPENDENT</type>
-                            <key>ModuleFaultConfigError[{#SNMPINDEX}]</key>
-                            <delay>0</delay>
-                            <history>30d</history>
-                            <trends>0</trends>
-                            <description>メディアモジュール V{#SLOT} の設定適用に失敗しました (Cajun bit 3)。</description>
-                            <preprocessing>
-                                <step>
-                                    <type>JAVASCRIPT</type>
-                                    <parameters>
-                                        <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 16) ? 1 : 0;</parameter>
-                                    </parameters>
-                                </step>
-                            </preprocessing>
-                            <master_item>
-                                <key>ModuleFaultMask[{#SNMPINDEX}]</key>
-                            </master_item>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>Module</value>
-                                </tag>
-                            </tags>
-                            <trigger_prototypes>
-                                <trigger_prototype>
-                                    <uuid>6c75d7c072b24a2ebf594fd79aaad7d3</uuid>
-                                    <expression>last(/Avaya G450 by SNMP/ModuleFaultConfigError[{#SNMPINDEX}])=1</expression>
-                                    <name>Module V{#SLOT}: Configuration Failure</name>
-                                    <priority>WARNING</priority>
-                                    <description>メディアモジュール V{#SLOT} の設定適用に失敗しました (Cajun bit 3)。</description>
-                                    <tags>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>health</value>
-                                        </tag>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>Module</value>
-                                        </tag>
-                                    </tags>
-                                </trigger_prototype>
-                            </trigger_prototypes>
-                        </item_prototype>
-                        <item_prototype>
-                            <uuid>3390c5a54b5f45e79f8b91877eb0313e</uuid>
-                            <name>Module V{#SLOT}: Firmware Version Mismatch</name>
-                            <type>DEPENDENT</type>
-                            <key>ModuleFaultFwMismatch[{#SNMPINDEX}]</key>
-                            <delay>0</delay>
-                            <history>30d</history>
-                            <trends>0</trends>
-                            <description>メディアモジュール V{#SLOT} のファームウェアバージョン不整合が検出されました (Cajun bit 2)。</description>
-                            <preprocessing>
-                                <step>
-                                    <type>JAVASCRIPT</type>
-                                    <parameters>
-                                        <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 32) ? 1 : 0;</parameter>
-                                    </parameters>
-                                </step>
-                            </preprocessing>
-                            <master_item>
-                                <key>ModuleFaultMask[{#SNMPINDEX}]</key>
-                            </master_item>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>Module</value>
-                                </tag>
-                            </tags>
-                            <trigger_prototypes>
-                                <trigger_prototype>
-                                    <uuid>48207253114347f995c9fbd2dd6dcab1</uuid>
-                                    <expression>last(/Avaya G450 by SNMP/ModuleFaultFwMismatch[{#SNMPINDEX}])=1</expression>
-                                    <name>Module V{#SLOT}: Firmware Version Mismatch</name>
-                                    <priority>WARNING</priority>
-                                    <description>メディアモジュール V{#SLOT} のファームウェアバージョン不整合が検出されました (Cajun bit 2)。</description>
-                                    <tags>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>health</value>
-                                        </tag>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>Module</value>
-                                        </tag>
-                                    </tags>
-                                </trigger_prototype>
-                            </trigger_prototypes>
-                        </item_prototype>
-                        <item_prototype>
-                            <uuid>a7ad9564f2ba4ee9ace628adde7c3bc5</uuid>
-                            <name>Module V{#SLOT}: Hardware Fault Detected</name>
-                            <type>DEPENDENT</type>
-                            <key>ModuleFaultHwError[{#SNMPINDEX}]</key>
-                            <delay>0</delay>
-                            <history>30d</history>
-                            <trends>0</trends>
-                            <description>メディアモジュール V{#SLOT} でハードウェア異常が発生しました (Cajun bit 0)。</description>
-                            <preprocessing>
-                                <step>
-                                    <type>JAVASCRIPT</type>
-                                    <parameters>
-                                        <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 128) ? 1 : 0;</parameter>
-                                    </parameters>
-                                </step>
-                            </preprocessing>
-                            <master_item>
-                                <key>ModuleFaultMask[{#SNMPINDEX}]</key>
-                            </master_item>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>Module</value>
-                                </tag>
-                            </tags>
-                            <trigger_prototypes>
-                                <trigger_prototype>
-                                    <uuid>21a32a0b62644c5fb6dd53ed9238567a</uuid>
-                                    <expression>last(/Avaya G450 by SNMP/ModuleFaultHwError[{#SNMPINDEX}])=1</expression>
-                                    <name>Module V{#SLOT}: Hardware Fault Detected</name>
-                                    <priority>DISASTER</priority>
-                                    <description>メディアモジュール V{#SLOT} でハードウェア異常が発生しました (Cajun bit 0)。</description>
-                                    <tags>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>health</value>
-                                        </tag>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>Module</value>
-                                        </tag>
-                                    </tags>
-                                </trigger_prototype>
-                            </trigger_prototypes>
-                        </item_prototype>
+                    <item_prototypes><item_prototype>
+<uuid>f1000000000000000000000000000091</uuid><name>Module V{#SLOT}: Module Administrative Busy-Out</name><type>DEPENDENT</type><key>ModuleFaultBit0[{#SNMPINDEX}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Module is administratively busy-out (Cajun bit 0)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(0 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 0: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (0 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>ModuleFaultMask[{#SNMPINDEX}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000092</uuid><expression>last(/Avaya G450 by SNMP/ModuleFaultBit0[{#SNMPINDEX}])=1</expression><name>Module V{#SLOT}: Module Administrative Busy-Out</name><priority>INFO</priority><description>Module is administratively busy-out (Cajun bit 0)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000093</uuid><name>Module V{#SLOT}: Module Port(s) Administrative Busy-Out</name><type>DEPENDENT</type><key>ModuleFaultBit1[{#SNMPINDEX}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>One or more ports on this module are administratively busy-out (Cajun bit 1)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(1 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 1: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (1 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>ModuleFaultMask[{#SNMPINDEX}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000094</uuid><expression>last(/Avaya G450 by SNMP/ModuleFaultBit1[{#SNMPINDEX}])=1</expression><name>Module V{#SLOT}: Module Port(s) Administrative Busy-Out</name><priority>INFO</priority><description>One or more ports on this module are administratively busy-out (Cajun bit 1)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000095</uuid><name>Module V{#SLOT}: Module Insertion Sequence Failure</name><type>DEPENDENT</type><key>ModuleFaultBit2[{#SNMPINDEX}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Module insertion sequence failed (Cajun bit 2)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(2 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 2: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (2 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>ModuleFaultMask[{#SNMPINDEX}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000096</uuid><expression>last(/Avaya G450 by SNMP/ModuleFaultBit2[{#SNMPINDEX}])=1</expression><name>Module V{#SLOT}: Module Insertion Sequence Failure</name><priority>HIGH</priority><description>Module insertion sequence failed (Cajun bit 2)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000097</uuid><name>Module V{#SLOT}: AWOH Data Module Conflict</name><type>DEPENDENT</type><key>ModuleFaultBit3[{#SNMPINDEX}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>AWOH data module conflict detected (Cajun bit 3)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(3 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 3: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (3 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>ModuleFaultMask[{#SNMPINDEX}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000098</uuid><expression>last(/Avaya G450 by SNMP/ModuleFaultBit3[{#SNMPINDEX}])=1</expression><name>Module V{#SLOT}: AWOH Data Module Conflict</name><priority>HIGH</priority><description>AWOH data module conflict detected (Cajun bit 3)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000099</uuid><name>Module V{#SLOT}: Module Automatic Reset</name><type>DEPENDENT</type><key>ModuleFaultBit4[{#SNMPINDEX}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Module automatic reset occurred (Cajun bit 4)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(4 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 4: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (4 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>ModuleFaultMask[{#SNMPINDEX}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000100</uuid><expression>last(/Avaya G450 by SNMP/ModuleFaultBit4[{#SNMPINDEX}])=1</expression><name>Module V{#SLOT}: Module Automatic Reset</name><priority>WARNING</priority><description>Module automatic reset occurred (Cajun bit 4)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000101</uuid><name>Module V{#SLOT}: Module Power-On Self-Test Failure</name><type>DEPENDENT</type><key>ModuleFaultBit5[{#SNMPINDEX}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>One or more module power-on startup tests failed (Cajun bit 5)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(5 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 5: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (5 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>ModuleFaultMask[{#SNMPINDEX}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000102</uuid><expression>last(/Avaya G450 by SNMP/ModuleFaultBit5[{#SNMPINDEX}])=1</expression><name>Module V{#SLOT}: Module Power-On Self-Test Failure</name><priority>HIGH</priority><description>One or more module power-on startup tests failed (Cajun bit 5)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000103</uuid><name>Module V{#SLOT}: Module Parameter Exchange Failure</name><type>DEPENDENT</type><key>ModuleFaultBit6[{#SNMPINDEX}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Module parameter exchange failed (Cajun bit 6)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(6 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 6: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (6 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>ModuleFaultMask[{#SNMPINDEX}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000104</uuid><expression>last(/Avaya G450 by SNMP/ModuleFaultBit6[{#SNMPINDEX}])=1</expression><name>Module V{#SLOT}: Module Parameter Exchange Failure</name><priority>HIGH</priority><description>Module parameter exchange failed (Cajun bit 6)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000105</uuid><name>Module V{#SLOT}: Unsupported Module Enrollment</name><type>DEPENDENT</type><key>ModuleFaultBit7[{#SNMPINDEX}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Unsupported module enrollment detected (Cajun bit 7)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(7 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 7: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (7 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>ModuleFaultMask[{#SNMPINDEX}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000106</uuid><expression>last(/Avaya G450 by SNMP/ModuleFaultBit7[{#SNMPINDEX}])=1</expression><name>Module V{#SLOT}: Unsupported Module Enrollment</name><priority>HIGH</priority><description>Unsupported module enrollment detected (Cajun bit 7)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000107</uuid><name>Module V{#SLOT}: Module Red LED</name><type>DEPENDENT</type><key>ModuleStatusBit0[{#SNMPINDEX}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Module red LED is on (Cajun bit 0)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(0 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 0: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (0 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>ModuleStatusMask[{#SNMPINDEX}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000108</uuid><expression>last(/Avaya G450 by SNMP/ModuleStatusBit0[{#SNMPINDEX}])=1</expression><name>Module V{#SLOT}: Module Red LED</name><priority>HIGH</priority><description>Module red LED is on (Cajun bit 0)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000109</uuid><name>Module V{#SLOT}: Module Controlled by ACP</name><type>DEPENDENT</type><key>ModuleStatusBit1[{#SNMPINDEX}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Module is controlled by ACP on the communications controller (Cajun bit 1)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(1 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 1: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (1 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>ModuleStatusMask[{#SNMPINDEX}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000110</uuid><expression>last(/Avaya G450 by SNMP/ModuleStatusBit1[{#SNMPINDEX}])=1</expression><name>Module V{#SLOT}: Module Controlled by ACP</name><priority>INFO</priority><description>Module is controlled by ACP on the communications controller (Cajun bit 1)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>Module</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype><item_prototype><uuid>f1000000000000000000000000000111</uuid><name>Module V{#SLOT}: Module Type</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.1.11.1.1.2.{#SNMPINDEX}</snmp_oid><key>ModuleType[{#SNMPINDEX}]</key><delay>1h</delay><history>30d</history><trends>0</trends><value_type>FLOAT</value_type><description>Numeric module type enumeration</description><tags><tag><tag>component</tag><value>Module</value></tag></tags></item_prototype>
+<item_prototype><uuid>f1000000000000000000000000000112</uuid><name>Module V{#SLOT}: Module Description</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.1.11.1.1.3.{#SNMPINDEX}</snmp_oid><key>ModuleDescription[{#SNMPINDEX}]</key><delay>1h</delay><history>30d</history><trends>0</trends><value_type>CHAR</value_type><description>Module description string</description><tags><tag><tag>component</tag><value>Module</value></tag></tags></item_prototype>
+<item_prototype><uuid>f1000000000000000000000000000113</uuid><name>Module V{#SLOT}: Module Hardware Vintage</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.1.11.1.1.6.{#SNMPINDEX}</snmp_oid><key>ModuleHWVintage[{#SNMPINDEX}]</key><delay>1h</delay><history>30d</history><trends>0</trends><value_type>CHAR</value_type><description>Module hardware vintage</description><tags><tag><tag>component</tag><value>Module</value></tag></tags></item_prototype>
+<item_prototype><uuid>f1000000000000000000000000000114</uuid><name>Module V{#SLOT}: Module Hardware Suffix</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.1.11.1.1.7.{#SNMPINDEX}</snmp_oid><key>ModuleHWSuffix[{#SNMPINDEX}]</key><delay>1h</delay><history>30d</history><trends>0</trends><value_type>CHAR</value_type><description>Module hardware suffix</description><tags><tag><tag>component</tag><value>Module</value></tag></tags></item_prototype>
+<item_prototype><uuid>f1000000000000000000000000000115</uuid><name>Module V{#SLOT}: Module Number of Ports</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.1.11.1.1.9.{#SNMPINDEX}</snmp_oid><key>ModuleNumberOfPorts[{#SNMPINDEX}]</key><delay>1h</delay><history>30d</history><trends>0</trends><value_type>FLOAT</value_type><description>Number of physical connectors on the module</description><tags><tag><tag>component</tag><value>Module</value></tag></tags></item_prototype>
+                        
+                        
+                        
+                        
                         <item_prototype>
                             <uuid>81dbf42e244a41839b48806583cf7a35</uuid>
                             <name>ModuleSlot V{#SLOT} FaultMask (Raw)</name>
@@ -2866,61 +2689,7 @@ return (octetValue &amp; 128) ? 1 : 0;</parameter>
                                 </tag>
                             </tags>
                         </item_prototype>
-                        <item_prototype>
-                            <uuid>522dfceb6f674f9f817a152f7a3d43dc</uuid>
-                            <name>Module V{#SLOT}: Port Loopback / Self-Test Failure</name>
-                            <type>DEPENDENT</type>
-                            <key>ModuleFaultPortTestFail[{#SNMPINDEX}]</key>
-                            <delay>0</delay>
-                            <history>30d</history>
-                            <trends>0</trends>
-                            <description>メディアモジュール V{#SLOT} のポート試験に失敗しました (Cajun bit 8)。</description>
-                            <preprocessing>
-                                <step>
-                                    <type>JAVASCRIPT</type>
-                                    <parameters>
-                                        <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(2, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 128) ? 1 : 0;</parameter>
-                                    </parameters>
-                                </step>
-                            </preprocessing>
-                            <master_item>
-                                <key>ModuleFaultMask[{#SNMPINDEX}]</key>
-                            </master_item>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>Module</value>
-                                </tag>
-                            </tags>
-                            <trigger_prototypes>
-                                <trigger_prototype>
-                                    <uuid>b18781bbc433477a811abf8ed46e1a5e</uuid>
-                                    <expression>last(/Avaya G450 by SNMP/ModuleFaultPortTestFail[{#SNMPINDEX}])=1</expression>
-                                    <name>Module V{#SLOT}: Port Loopback / Self-Test Failure</name>
-                                    <priority>HIGH</priority>
-                                    <description>メディアモジュール V{#SLOT} のポート試験に失敗しました (Cajun bit 8)。</description>
-                                    <tags>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>health</value>
-                                        </tag>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>Module</value>
-                                        </tag>
-                                    </tags>
-                                </trigger_prototype>
-                            </trigger_prototypes>
-                        </item_prototype>
+                        
                         <item_prototype>
                             <uuid>ae5c612976914c4a8281ab23a84373ef</uuid>
                             <name>ModuleSlot V{#SLOT} Firmware version</name>
@@ -2993,101 +2762,8 @@ return (octetValue &amp; 128) ? 1 : 0;</parameter>
                                 </tag>
                             </tags>
                         </item_prototype>
-                        <item_prototype>
-                            <uuid>853888732c024b2d99b05d22d4e34b26</uuid>
-                            <name>Module V{#SLOT}: Alert LED is ON</name>
-                            <type>DEPENDENT</type>
-                            <key>ModuleStatusAlertLed[{#SNMPINDEX}]</key>
-                            <delay>0</delay>
-                            <history>30d</history>
-                            <trends>0</trends>
-                            <description>メディアモジュール V{#SLOT} のアラートLEDが点灯しています (Cajun bit 0)。</description>
-                            <preprocessing>
-                                <step>
-                                    <type>JAVASCRIPT</type>
-                                    <parameters>
-                                        <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 128) ? 1 : 0;</parameter>
-                                    </parameters>
-                                </step>
-                            </preprocessing>
-                            <master_item>
-                                <key>ModuleStatusMask[{#SNMPINDEX}]</key>
-                            </master_item>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>Module</value>
-                                </tag>
-                            </tags>
-                            <trigger_prototypes>
-                                <trigger_prototype>
-                                    <uuid>b37799af4344411aaff1aa377673c24f</uuid>
-                                    <expression>last(/Avaya G450 by SNMP/ModuleStatusAlertLed[{#SNMPINDEX}])=1</expression>
-                                    <name>Module V{#SLOT}: Alert LED is ON</name>
-                                    <priority>WARNING</priority>
-                                    <description>メディアモジュール V{#SLOT} のアラートLEDが点灯しています (Cajun bit 0)。</description>
-                                    <tags>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>Module</value>
-                                        </tag>
-                                    </tags>
-                                </trigger_prototype>
-                            </trigger_prototypes>
-                        </item_prototype>
-                        <item_prototype>
-                            <uuid>d1d4ed2c67fc4d27b8b2a4e09e227be0</uuid>
-                            <name>Module V{#SLOT}: Module is in Busy-Out state</name>
-                            <type>DEPENDENT</type>
-                            <key>ModuleStatusBusyOut[{#SNMPINDEX}]</key>
-                            <delay>0</delay>
-                            <history>30d</history>
-                            <trends>0</trends>
-                            <description>メディアモジュール V{#SLOT} がビジーアウト(Busy-out)状態です (Cajun bit 1)。</description>
-                            <preprocessing>
-                                <step>
-                                    <type>JAVASCRIPT</type>
-                                    <parameters>
-                                        <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 64) ? 1 : 0;</parameter>
-                                    </parameters>
-                                </step>
-                            </preprocessing>
-                            <master_item>
-                                <key>ModuleStatusMask[{#SNMPINDEX}]</key>
-                            </master_item>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>Module</value>
-                                </tag>
-                            </tags>
-                            <trigger_prototypes>
-                                <trigger_prototype>
-                                    <uuid>783de514baf847f391ffccea351521fe</uuid>
-                                    <expression>last(/Avaya G450 by SNMP/ModuleStatusBusyOut[{#SNMPINDEX}])=1</expression>
-                                    <name>Module V{#SLOT}: Module is in Busy-Out state</name>
-                                    <priority>INFO</priority>
-                                    <description>メディアモジュール V{#SLOT} がビジーアウト(Busy-out)状態です (Cajun bit 1)。</description>
-                                    <manual_close>YES</manual_close>
-                                    <tags>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>Module</value>
-                                        </tag>
-                                    </tags>
-                                </trigger_prototype>
-                            </trigger_prototypes>
-                        </item_prototype>
+                        
+                        
                         <item_prototype>
                             <uuid>0f8d548bf04e4ae887f45e624058c985</uuid>
                             <name>ModuleSlot V{#SLOT} ModuleStatusMask (Raw)</name>
@@ -3291,7 +2967,128 @@ return (octetValue &amp; 64) ? 1 : 0;</parameter>
                     <key>VoIPSlot.discovery</key>
                     <delay>6h</delay>
                     <lifetime>3d</lifetime>
-                    <item_prototypes>
+                    <item_prototypes><item_prototype>
+<uuid>f1000000000000000000000000000116</uuid><name>VoIP Engine Slot {#VOIPSLOT}: Instantaneous Channel Occupancy Above Threshold</name><type>DEPENDENT</type><key>VoipFaultBit0_[{#VOIPSLOT}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Instantaneous channel occupancy (channels in use / total channels) exceeded the configured threshold (Cajun bit 0)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(0 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 0: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (0 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>VoipFaultMask_[{#VOIPSLOT}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000117</uuid><expression>last(/Avaya G450 by SNMP/VoipFaultBit0_[{#VOIPSLOT}])=1</expression><name>VoIP Engine Slot {#VOIPSLOT}: Instantaneous Channel Occupancy Above Threshold</name><priority>WARNING</priority><description>Instantaneous channel occupancy (channels in use / total channels) exceeded the configured threshold (Cajun bit 0)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000118</uuid><name>VoIP Engine Slot {#VOIPSLOT}: Average Channel Occupancy Above Threshold</name><type>DEPENDENT</type><key>VoipFaultBit1_[{#VOIPSLOT}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Five-minute average channel occupancy exceeded the configured threshold (Cajun bit 1)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(1 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 1: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (1 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>VoipFaultMask_[{#VOIPSLOT}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000119</uuid><expression>last(/Avaya G450 by SNMP/VoipFaultBit1_[{#VOIPSLOT}])=1</expression><name>VoIP Engine Slot {#VOIPSLOT}: Average Channel Occupancy Above Threshold</name><priority>WARNING</priority><description>Five-minute average channel occupancy exceeded the configured threshold (Cajun bit 1)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000120</uuid><name>VoIP Engine Slot {#VOIPSLOT}: VoIP Engine Automatic Reset</name><type>DEPENDENT</type><key>VoipFaultBit2_[{#VOIPSLOT}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>VoIP engine automatic reset occurred (Cajun bit 2)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(2 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 2: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (2 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>VoipFaultMask_[{#VOIPSLOT}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000121</uuid><expression>last(/Avaya G450 by SNMP/VoipFaultBit2_[{#VOIPSLOT}])=1</expression><name>VoIP Engine Slot {#VOIPSLOT}: VoIP Engine Automatic Reset</name><priority>HIGH</priority><description>VoIP engine automatic reset occurred (Cajun bit 2)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000122</uuid><name>VoIP Engine Slot {#VOIPSLOT}: VoIP Hardware Fault</name><type>DEPENDENT</type><key>VoipFaultBit3_[{#VOIPSLOT}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>VoIP hardware fault detected (Cajun bit 3)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(3 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 3: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (3 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>VoipFaultMask_[{#VOIPSLOT}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000123</uuid><expression>last(/Avaya G450 by SNMP/VoipFaultBit3_[{#VOIPSLOT}])=1</expression><name>VoIP Engine Slot {#VOIPSLOT}: VoIP Hardware Fault</name><priority>DISASTER</priority><description>VoIP hardware fault detected (Cajun bit 3)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000124</uuid><name>VoIP Engine Slot {#VOIPSLOT}: VoIP IP Configuration Fault</name><type>DEPENDENT</type><key>VoipFaultBit4_[{#VOIPSLOT}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>VoIP IP configuration fault detected (Cajun bit 4)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(4 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 4: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (4 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>VoipFaultMask_[{#VOIPSLOT}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000125</uuid><expression>last(/Avaya G450 by SNMP/VoipFaultBit4_[{#VOIPSLOT}])=1</expression><name>VoIP Engine Slot {#VOIPSLOT}: VoIP IP Configuration Fault</name><priority>HIGH</priority><description>VoIP IP configuration fault detected (Cajun bit 4)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000126</uuid><name>VoIP Engine Slot {#VOIPSLOT}: VoIP DSP Failure</name><type>DEPENDENT</type><key>VoipFaultBit5_[{#VOIPSLOT}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>VoIP DSP failure detected (Cajun bit 5)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(5 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 5: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (5 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>VoipFaultMask_[{#VOIPSLOT}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000127</uuid><expression>last(/Avaya G450 by SNMP/VoipFaultBit5_[{#VOIPSLOT}])=1</expression><name>VoIP Engine Slot {#VOIPSLOT}: VoIP DSP Failure</name><priority>DISASTER</priority><description>VoIP DSP failure detected (Cajun bit 5)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000128</uuid><name>VoIP Engine Slot {#VOIPSLOT}: VoIP DSP Core Failure</name><type>DEPENDENT</type><key>VoipFaultBit6_[{#VOIPSLOT}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>VoIP DSP core failure detected (Cajun bit 6)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(6 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 6: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (6 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>VoipFaultMask_[{#VOIPSLOT}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000129</uuid><expression>last(/Avaya G450 by SNMP/VoipFaultBit6_[{#VOIPSLOT}])=1</expression><name>VoIP Engine Slot {#VOIPSLOT}: VoIP DSP Core Failure</name><priority>DISASTER</priority><description>VoIP DSP core failure detected (Cajun bit 6)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000130</uuid><name>VoIP Engine Slot {#VOIPSLOT}: VoIP DSP FPGA Failure</name><type>DEPENDENT</type><key>VoipFaultBit7_[{#VOIPSLOT}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>VoIP DSP FPGA failure detected (Cajun bit 7)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(7 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 7: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (7 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>VoipFaultMask_[{#VOIPSLOT}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000131</uuid><expression>last(/Avaya G450 by SNMP/VoipFaultBit7_[{#VOIPSLOT}])=1</expression><name>VoIP Engine Slot {#VOIPSLOT}: VoIP DSP FPGA Failure</name><priority>DISASTER</priority><description>VoIP DSP FPGA failure detected (Cajun bit 7)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype>
+<item_prototype>
+<uuid>f1000000000000000000000000000132</uuid><name>VoIP Engine Slot {#VOIPSLOT}: Unsupported DSP Module</name><type>DEPENDENT</type><key>VoipFaultBit8_[{#VOIPSLOT}]</key><delay>0</delay><history>30d</history><trends>0</trends>
+<description>Unsupported DSP module detected (Cajun bit 8)</description>
+<preprocessing><step><type>JAVASCRIPT</type><parameters><parameter>var clean = String(value).replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+var byteIndex = Math.floor(8 / 8);
+if (clean.length &lt; (byteIndex + 1) * 2) throw 'Invalid Cajun mask length for bit 8: ' + clean.length;
+var octet = parseInt(clean.substr(byteIndex * 2, 2), 16);
+if (isNaN(octet)) throw 'Invalid hexadecimal mask value';
+return (octet &amp; (1 &lt;&lt; (7 - (8 % 8)))) ? 1 : 0;</parameter></parameters></step></preprocessing>
+<master_item><key>VoipFaultMask_[{#VOIPSLOT}]</key></master_item>
+<tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags>
+<trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000133</uuid><expression>last(/Avaya G450 by SNMP/VoipFaultBit8_[{#VOIPSLOT}])=1</expression><name>VoIP Engine Slot {#VOIPSLOT}: Unsupported DSP Module</name><priority>HIGH</priority><description>Unsupported DSP module detected (Cajun bit 8)</description><tags><tag><tag>component</tag><value>health</value></tag><tag><tag>component</tag><value>VoIP</value></tag></tags></trigger_prototype></trigger_prototypes>
+</item_prototype><item_prototype><uuid>f1000000000000000000000000000134</uuid><name>VoIP Engine Admin State No{#VOIPSLOT}</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.4.5.1.10.{#SNMPINDEX}</snmp_oid><key>VoipAdminState_[{#VOIPSLOT}]</key><delay>5m</delay><history>30d</history><trends>0</trends><value_type>FLOAT</value_type><description>Maintenance state: 1 busy-out, 2 release, 3 camp-on, 255 unknown</description><tags><tag><tag>component</tag><value>VoIP</value></tag></tags></item_prototype>
+<item_prototype><uuid>f1000000000000000000000000000135</uuid><name>VoIP DSP Firmware Version No{#VOIPSLOT}</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.4.5.1.11.{#SNMPINDEX}</snmp_oid><key>VoipDspFWVersion_[{#VOIPSLOT}]</key><delay>5m</delay><history>30d</history><trends>0</trends><value_type>CHAR</value_type><description>Firmware version of DSP complex</description><tags><tag><tag>component</tag><value>VoIP</value></tag></tags></item_prototype>
+<item_prototype><uuid>f1000000000000000000000000000136</uuid><name>VoIP DSP Complex Status No{#VOIPSLOT}</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.4.5.1.12.{#SNMPINDEX}</snmp_oid><key>VoipDspStatus_[{#VOIPSLOT}]</key><delay>5m</delay><history>30d</history><trends>0</trends><value_type>FLOAT</value_type><description>DSP complex status: 1 idle, 2 inUse, 3 fault</description><tags><tag><tag>component</tag><value>VoIP</value></tag></tags><trigger_prototypes><trigger_prototype><uuid>f1000000000000000000000000000137</uuid><expression>last(/Avaya G450 by SNMP/VoipDspStatus_[{#VOIPSLOT}])=3</expression><name>VoIP Engine Slot {#VOIPSLOT}: DSP Complex is in FAULT state</name><priority>DISASTER</priority><description>VoIP engine DSP complex reports fault state.</description><tags><tag><tag>component</tag><value>VoIP</value></tag></tags></trigger_prototype></trigger_prototypes></item_prototype>
+<item_prototype><uuid>f1000000000000000000000000000138</uuid><name>VoIP Engine MAC Address No{#VOIPSLOT}</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.4.5.1.2.{#SNMPINDEX}</snmp_oid><key>VoipMACAddress_[{#VOIPSLOT}]</key><delay>5m</delay><history>30d</history><trends>0</trends><value_type>CHAR</value_type><description>MAC address of component hosting this VoIP engine</description><tags><tag><tag>component</tag><value>VoIP</value></tag></tags></item_prototype>
+<item_prototype><uuid>f1000000000000000000000000000139</uuid><name>VoIP Engine Current IPv4 Address No{#VOIPSLOT}</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.4.5.1.4.{#SNMPINDEX}</snmp_oid><key>VoipCurrentIpAddress_[{#VOIPSLOT}]</key><delay>5m</delay><history>30d</history><trends>0</trends><value_type>CHAR</value_type><description>Current IPv4 address of VoIP engine</description><tags><tag><tag>component</tag><value>VoIP</value></tag></tags></item_prototype>
+<item_prototype><uuid>f1000000000000000000000000000140</uuid><name>VoIP Dynamic Jitter Buffer Size No{#VOIPSLOT}</name><type>SNMP_AGENT</type><snmp_oid>.1.3.6.1.4.1.6889.2.9.1.4.5.1.5.{#SNMPINDEX}</snmp_oid><key>VoipJitterBufferSize_[{#VOIPSLOT}]</key><delay>5m</delay><history>30d</history><trends>0</trends><value_type>FLOAT</value_type><description>Size in bytes of the dynamic jitter buffer</description><tags><tag><tag>component</tag><value>VoIP</value></tag></tags></item_prototype>
                         <item_prototype>
                             <uuid>3d981dc8d6c946f9a663081889e8a93f</uuid>
                             <name>VoIP Average Occupancy No{#VOIPSLOT}</name>
@@ -3341,116 +3138,8 @@ return (octetValue &amp; 64) ? 1 : 0;</parameter>
                                 </tag>
                             </tags>
                         </item_prototype>
-                        <item_prototype>
-                            <uuid>c2b01eda74334a4a969c0c30a4fcba0e</uuid>
-                            <name>VoIP Engine Slot {#VOIPSLOT}: Hardware / DSP Fault</name>
-                            <type>DEPENDENT</type>
-                            <key>VoipFaultHardware_[{#VOIPSLOT}]</key>
-                            <delay>0</delay>
-                            <history>30d</history>
-                            <trends>0</trends>
-                            <description>VoIPエンジン（スロット {#VOIPSLOT}）でハードウェアまたはDSPの致命的障害が発生しました (Cajun bit 0)。</description>
-                            <preprocessing>
-                                <step>
-                                    <type>JAVASCRIPT</type>
-                                    <parameters>
-                                        <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 128) ? 1 : 0;</parameter>
-                                    </parameters>
-                                </step>
-                            </preprocessing>
-                            <master_item>
-                                <key>VoipFaultMask_[{#VOIPSLOT}]</key>
-                            </master_item>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>VoIP</value>
-                                </tag>
-                            </tags>
-                            <trigger_prototypes>
-                                <trigger_prototype>
-                                    <uuid>1741d524f8ef42c49af4ca76c5436578</uuid>
-                                    <expression>last(/Avaya G450 by SNMP/VoipFaultHardware_[{#VOIPSLOT}])=1</expression>
-                                    <name>VoIP Engine Slot {#VOIPSLOT}: Hardware / DSP Fault</name>
-                                    <priority>DISASTER</priority>
-                                    <description>VoIPエンジン（スロット {#VOIPSLOT}）でハードウェアまたはDSPの致命的障害が発生しました (Cajun bit 0)。</description>
-                                    <tags>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>health</value>
-                                        </tag>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>VoIP</value>
-                                        </tag>
-                                    </tags>
-                                </trigger_prototype>
-                            </trigger_prototypes>
-                        </item_prototype>
-                        <item_prototype>
-                            <uuid>fbe4183e03db4c22ac077e18d5b05eda</uuid>
-                            <name>VoIP Engine Slot {#VOIPSLOT}: VoIP LAN Interface Down / Error</name>
-                            <type>DEPENDENT</type>
-                            <key>VoipFaultLanInterface_[{#VOIPSLOT}]</key>
-                            <delay>0</delay>
-                            <history>30d</history>
-                            <trends>0</trends>
-                            <description>VoIPエンジン（スロット {#VOIPSLOT}）のRTPメディア用LANインタフェース異常を検知しました。片通話や無音障害が発生します (Cajun bit 1)。</description>
-                            <preprocessing>
-                                <step>
-                                    <type>JAVASCRIPT</type>
-                                    <parameters>
-                                        <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 64) ? 1 : 0;</parameter>
-                                    </parameters>
-                                </step>
-                            </preprocessing>
-                            <master_item>
-                                <key>VoipFaultMask_[{#VOIPSLOT}]</key>
-                            </master_item>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>VoIP</value>
-                                </tag>
-                            </tags>
-                            <trigger_prototypes>
-                                <trigger_prototype>
-                                    <uuid>e29149fada694cb3a5cc78aa54634286</uuid>
-                                    <expression>last(/Avaya G450 by SNMP/VoipFaultLanInterface_[{#VOIPSLOT}])=1</expression>
-                                    <name>VoIP Engine Slot {#VOIPSLOT}: VoIP LAN Interface Down / Error</name>
-                                    <priority>DISASTER</priority>
-                                    <description>VoIPエンジン（スロット {#VOIPSLOT}）のRTPメディア用LANインタフェース異常を検知しました。片通話や無音障害が発生します (Cajun bit 1)。</description>
-                                    <tags>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>health</value>
-                                        </tag>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>VoIP</value>
-                                        </tag>
-                                    </tags>
-                                </trigger_prototype>
-                            </trigger_prototypes>
-                        </item_prototype>
+                        
+                        
                         <item_prototype>
                             <uuid>a5e521950ec049aeaa3f8ee2c817e706</uuid>
                             <name>VoIP Fault Mask No{#VOIPSLOT} (Raw)</name>
@@ -3473,116 +3162,8 @@ return (octetValue &amp; 64) ? 1 : 0;</parameter>
                                 </tag>
                             </tags>
                         </item_prototype>
-                        <item_prototype>
-                            <uuid>3bda3283001a4ce3a5faacd2c9d91811</uuid>
-                            <name>VoIP Engine Slot {#VOIPSLOT}: Channel Capacity Degraded</name>
-                            <type>DEPENDENT</type>
-                            <key>VoipFaultResourceDegraded_[{#VOIPSLOT}]</key>
-                            <delay>0</delay>
-                            <history>30d</history>
-                            <trends>0</trends>
-                            <description>VoIPエンジン（スロット {#VOIPSLOT}）の利用可能チャネル数が縮退しています (Cajun bit 3)。</description>
-                            <preprocessing>
-                                <step>
-                                    <type>JAVASCRIPT</type>
-                                    <parameters>
-                                        <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 16) ? 1 : 0;</parameter>
-                                    </parameters>
-                                </step>
-                            </preprocessing>
-                            <master_item>
-                                <key>VoipFaultMask_[{#VOIPSLOT}]</key>
-                            </master_item>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>VoIP</value>
-                                </tag>
-                            </tags>
-                            <trigger_prototypes>
-                                <trigger_prototype>
-                                    <uuid>8840789015084d89934fd84339e5f01a</uuid>
-                                    <expression>last(/Avaya G450 by SNMP/VoipFaultResourceDegraded_[{#VOIPSLOT}])=1</expression>
-                                    <name>VoIP Engine Slot {#VOIPSLOT}: Channel Capacity Degraded</name>
-                                    <priority>HIGH</priority>
-                                    <description>VoIPエンジン（スロット {#VOIPSLOT}）の利用可能チャネル数が縮退しています (Cajun bit 3)。</description>
-                                    <tags>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>health</value>
-                                        </tag>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>VoIP</value>
-                                        </tag>
-                                    </tags>
-                                </trigger_prototype>
-                            </trigger_prototypes>
-                        </item_prototype>
-                        <item_prototype>
-                            <uuid>985259f2d676418f99cc142fac41067c</uuid>
-                            <name>VoIP Engine Slot {#VOIPSLOT}: Control Signaling Error</name>
-                            <type>DEPENDENT</type>
-                            <key>VoipFaultSignaling_[{#VOIPSLOT}]</key>
-                            <delay>0</delay>
-                            <history>30d</history>
-                            <trends>0</trends>
-                            <description>VoIPエンジン（スロット {#VOIPSLOT}）の制御シグナリング異常を検知しました (Cajun bit 2)。</description>
-                            <preprocessing>
-                                <step>
-                                    <type>JAVASCRIPT</type>
-                                    <parameters>
-                                        <parameter>var clean = value.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-if (clean.length === 0) return 0;
-var hexByte = clean.substr(0, 2);
-if (hexByte.length &lt; 2) return 0;
-var octetValue = parseInt(hexByte, 16);
-return (octetValue &amp; 32) ? 1 : 0;</parameter>
-                                    </parameters>
-                                </step>
-                            </preprocessing>
-                            <master_item>
-                                <key>VoipFaultMask_[{#VOIPSLOT}]</key>
-                            </master_item>
-                            <tags>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>health</value>
-                                </tag>
-                                <tag>
-                                    <tag>component</tag>
-                                    <value>VoIP</value>
-                                </tag>
-                            </tags>
-                            <trigger_prototypes>
-                                <trigger_prototype>
-                                    <uuid>ad5512824eb94b98b5a7dd4b0c220167</uuid>
-                                    <expression>last(/Avaya G450 by SNMP/VoipFaultSignaling_[{#VOIPSLOT}])=1</expression>
-                                    <name>VoIP Engine Slot {#VOIPSLOT}: Control Signaling Error</name>
-                                    <priority>HIGH</priority>
-                                    <description>VoIPエンジン（スロット {#VOIPSLOT}）の制御シグナリング異常を検知しました (Cajun bit 2)。</description>
-                                    <tags>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>health</value>
-                                        </tag>
-                                        <tag>
-                                            <tag>component</tag>
-                                            <value>VoIP</value>
-                                        </tag>
-                                    </tags>
-                                </trigger_prototype>
-                            </trigger_prototypes>
-                        </item_prototype>
+                        
+                        
                         <item_prototype>
                             <uuid>ad77e6b76c834a3981128fc583b101f1</uuid>
                             <name>VoIP Hyper Activity No{#VOIPSLOT}</name>
